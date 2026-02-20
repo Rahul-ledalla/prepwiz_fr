@@ -11,6 +11,7 @@ import QuestionsPage from "../pages/admin/questions/QuestionsPage";
 
 import UserDashboard from "../pages/user/Dashboard";
 import PromptsPage from "../pages/admin/prompts/PromptsPage";
+import SystemConfigPage from "../pages/admin/system/SystemConfigPage";
 
 export const routes = [
   {
@@ -33,6 +34,7 @@ export const routes = [
         path: "prompts",
         element: <PromptsPage />,
       },
+      { path: "system", element: <SystemConfigPage /> },
     ],
   },
 
