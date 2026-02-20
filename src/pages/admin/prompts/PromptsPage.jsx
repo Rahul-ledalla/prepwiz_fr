@@ -3,6 +3,7 @@ import usePrompts from "./hooks/usePrompts";
 import Spinner from "../../../components/common/Spinner";
 import PromptsTable from "./components/PromptsTable";
 import CreatePromptModal from "./components/CreatePromptModal";
+import AdminSectionHeader from "../../../components/common/admin/AdminSectionHeader";
 
 export default function PromptsPage() {
   const { prompts, loading, createNew, updateExisting, remove, activate } =
@@ -11,17 +12,13 @@ export default function PromptsPage() {
   const [showModal, setShowModal] = useState(false);
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-semibold">Prompt Management</h2>
-
-        <button
-          onClick={() => setShowModal(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg"
-        >
-          + Create Prompt Version
-        </button>
-      </div>
+    <div className="space-y-5">
+      <AdminSectionHeader
+        title="Prompt Management"
+        subtitle="Manage prompt versions and activation status."
+        actionLabel="+ Create Prompt Version"
+        onAction={() => setShowModal(true)}
+      />
 
       {loading ? (
         <Spinner />

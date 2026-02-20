@@ -15,16 +15,21 @@ export default function PromptsTable({
   return (
     <div className="space-y-8">
       {Object.keys(grouped).map((code) => (
-        <div key={code} className="bg-white shadow-md rounded-2xl p-6">
-          <h3 className="text-lg font-bold mb-4 border-b pb-2">{code}</h3>
+        <div
+          key={code}
+          className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6"
+        >
+          <h3 className="text-lg font-bold mb-4 border-b border-gray-200 pb-2">
+            {code}
+          </h3>
 
           <table className="w-full text-sm">
-            <thead className="bg-gray-100">
+            <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className="p-2 text-left">Version</th>
-                <th className="p-2 text-left">Exam</th>
-                <th className="p-2 text-center">Status</th>
-                <th className="p-2 text-center">Actions</th>
+                <th className="p-2 text-left font-semibold">Version</th>
+                <th className="p-2 text-left font-semibold">Exam</th>
+                <th className="p-2 text-center font-semibold">Status</th>
+                <th className="p-2 text-center font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody>

@@ -7,6 +7,7 @@ import AdminDashboard from "../pages/admin/Dashboard";
 import UsersPage from "../pages/admin/users/UsersPage";
 import ExamsPage from "../pages/admin/exams/ExamsPage";
 import PapersPage from "../pages/admin/exams/PapersPage";
+import QuestionsPage from "../pages/admin/questions/QuestionsPage";
 
 import UserDashboard from "../pages/user/Dashboard";
 import PromptsPage from "../pages/admin/prompts/PromptsPage";
@@ -27,6 +28,7 @@ export const routes = [
       { path: "users", element: <UsersPage /> },
       { path: "exams", element: <ExamsPage /> },
       { path: "exams/:examId/papers", element: <PapersPage /> },
+      { path: "questions", element: <QuestionsPage /> },
       {
         path: "prompts",
         element: <PromptsPage />,

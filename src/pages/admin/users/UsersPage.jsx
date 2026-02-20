@@ -1,14 +1,15 @@
 import { useState } from "react";
 import useUsers from "./hooks/useUsers";
 
-import UsersHeader from "./components/UsersHeader";
-import UsersSearch from "./components/UsersSearch";
 import UsersTable from "./components/UsersTable";
 import UsersPagination from "./components/UsersPagination";
 import CreateUserModal from "./components/CreateUserModal";
 import UserTransactionsModal from "./components/UsersTransactionsModal";
 import ConfirmDialog from "../../../components/common/ConfirmDialog";
 import AssignExamModal from "./components/AssignExamModal";
+import AdminSectionHeader from "../../../components/common/admin/AdminSectionHeader";
+import AdminFiltersCard from "../../../components/common/admin/AdminFiltersCard";
+import AdminSearchInput from "../../../components/common/admin/AdminSearchInput";
 
 export default function UsersPage() {
   const {
@@ -48,10 +49,24 @@ export default function UsersPage() {
   };
 
   return (
-    <div>
-      <UsersHeader onCreate={() => setShowModal(true)} />
+    <div className="space-y-5">
+      <AdminSectionHeader
+        title="User Management"
+        subtitle="Manage users, permissions, credits, and exam access."
+        actionLabel="+ Create User"
+        onAction={() => setShowModal(true)}
+      />
 
-      <UsersSearch search={search} setSearch={setSearch} setPage={setPage} />
+      <AdminFiltersCard>
+        <AdminSearchInput
+          placeholder="Search users..."
+          value={search}
+          onChange={(e) => {
+            setPage(1);
+            setSearch(e.target.value);
+          }}
+        />
+      </AdminFiltersCard>
 
       <UsersTable
         users={users}

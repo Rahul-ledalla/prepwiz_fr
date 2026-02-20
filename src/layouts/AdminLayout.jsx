@@ -41,16 +41,6 @@ export default function AdminLayout() {
           <NavLink to="/admin/system" className={linkClass}>
             System Config
           </NavLink>
-          <NavLink
-            to="/admin/prompts"
-            className={({ isActive }) =>
-              `block px-3 py-2 rounded ${
-                isActive ? "bg-gray-800 text-white" : "hover:text-blue-400"
-              }`
-            }
-          >
-            Prompts
-          </NavLink>
         </nav>
       </aside>
 

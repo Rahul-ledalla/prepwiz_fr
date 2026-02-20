@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SectionsTable from "../sections/SectionsTable";
 
 export default function PaperRow({ paper, onEdit, onDelete, onToggle }) {
   const [expanded, setExpanded] = useState(false);

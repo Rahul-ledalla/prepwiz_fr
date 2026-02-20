@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getExams, updateExam, deleteExam } from "../../../../api/exams.api";
+import { useDebouncedValue } from "../../../../hooks/useRateLimitedValue";
 
 export default function useExams() {
   const [exams, setExams] = useState([]);
@@ -7,6 +8,7 @@ export default function useExams() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 400);
 
   const fetchExams = async () => {
     setLoading(true);
@@ -14,7 +16,7 @@ export default function useExams() {
       const res = await getExams({
         page,
         limit: 10,
-        search,
+        search: debouncedSearch,
       });
 
       setExams(res.data.exams);
@@ -26,7 +28,7 @@ export default function useExams() {
 
   useEffect(() => {
     fetchExams();
-  }, [page, search]);
+  }, [page, debouncedSearch]);
 
   const editExam = async (id, data) => {
     await updateExam(id, data);

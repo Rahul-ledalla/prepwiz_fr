@@ -6,7 +6,7 @@ export default function UsersTable(props) {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow p-6">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
         <Spinner />
       </div>
     );
@@ -14,26 +14,26 @@ export default function UsersTable(props) {
 
   if (!users.length) {
     return (
-      <div className="bg-white rounded-xl shadow p-6 text-center text-gray-500">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 text-center text-gray-500">
         No users found
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl shadow overflow-hidden">
+    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
       <table className="w-full text-sm">
-        <thead className="bg-gray-100 text-gray-600">
+        <thead className="bg-gray-50 text-gray-600 border-b border-gray-200">
           <tr>
-            <th className="p-3 text-left">Name</th>
-            <th className="p-3 text-left">Username</th>
-            <th className="p-3 text-center">Credits</th>
-            <th className="p-3 text-center">Transactions</th>
-            <th className="p-3 text-center">Exams</th>
-            <th className="p-3 text-center">PIB</th>
-            <th className="p-3 text-center">Answer</th>
-            <th className="p-3 text-center">Status</th>
-            <th className="p-3 text-center">Credit</th>
+            <th className="p-3 text-left font-semibold">Name</th>
+            <th className="p-3 text-left font-semibold">Username</th>
+            <th className="p-3 text-center font-semibold">Credits</th>
+            <th className="p-3 text-center font-semibold">Transactions</th>
+            <th className="p-3 text-center font-semibold">Exams</th>
+            <th className="p-3 text-center font-semibold">PIB</th>
+            <th className="p-3 text-center font-semibold">Answer</th>
+            <th className="p-3 text-center font-semibold">Status</th>
+            <th className="p-3 text-center font-semibold">Credit</th>
           </tr>
         </thead>
 

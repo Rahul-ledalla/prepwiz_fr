@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import AdminPagination from "../../../../../components/common/admin/AdminPagination";
 
 export default function ExamsTable({
   exams,
@@ -11,13 +12,13 @@ export default function ExamsTable({
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white rounded-xl shadow overflow-hidden">
+    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
       <table className="w-full text-sm">
-        <thead className="bg-gray-100 text-gray-600">
+        <thead className="bg-gray-50 text-gray-600 border-b border-gray-200">
           <tr>
-            <th className="p-3 text-left">Exam Name</th>
-            <th className="p-3 text-left">Code</th>
-            <th className="p-3 text-center">Actions</th>
+            <th className="p-3 text-left font-semibold">Exam Name</th>
+            <th className="p-3 text-left font-semibold">Code</th>
+            <th className="p-3 text-center font-semibold">Actions</th>
           </tr>
         </thead>
 
@@ -37,13 +38,16 @@ export default function ExamsTable({
               >
                 <button
                   onClick={() => onEdit(exam)}
-                  className="text-yellow-600"
+                  className="px-3 py-1.5 text-xs font-medium rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition"
                 >
-                  ✏
+                  Edit
                 </button>
 
-                <button onClick={() => onDelete(exam)} className="text-red-600">
-                  🗑
+                <button
+                  onClick={() => onDelete(exam)}
+                  className="px-3 py-1.5 text-xs font-medium rounded-md bg-red-50 text-red-700 hover:bg-red-100 transition"
+                >
+                  Delete
                 </button>
               </td>
             </tr>
@@ -51,30 +55,12 @@ export default function ExamsTable({
         </tbody>
       </table>
 
-      {/* Pagination */}
-      <div className="flex justify-between items-center p-4 border-t">
-        <span className="text-sm text-gray-500">
-          Page {page} of {totalPages}
-        </span>
-
-        <div className="flex gap-2">
-          <button
-            disabled={page === 1}
-            onClick={() => setPage(page - 1)}
-            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-          >
-            Prev
-          </button>
-
-          <button
-            disabled={page === totalPages}
-            onClick={() => setPage(page + 1)}
-            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
-          >
-            Next
-          </button>
-        </div>
-      </div>
+      <AdminPagination
+        page={page}
+        totalPages={totalPages}
+        onPrev={() => setPage(page - 1)}
+        onNext={() => setPage(page + 1)}
+      />
     </div>
   );
 }

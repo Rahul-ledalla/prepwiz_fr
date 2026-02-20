@@ -6,6 +6,7 @@ import {
   toggleUserStatus,
   getUserTransactions,
 } from "../../../../api/users.api";
+import { useDebouncedValue } from "../../../../hooks/useRateLimitedValue";
 
 export default function useUsers() {
   const [users, setUsers] = useState([]);
@@ -14,6 +15,7 @@ export default function useUsers() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 400);
 
   const [creditInputs, setCreditInputs] = useState({});
 
@@ -27,7 +29,7 @@ export default function useUsers() {
       const res = await getUsers({
         page,
         limit: 10,
-        search,
+        search: debouncedSearch,
       });
 
       setUsers(res.data.users || []);
@@ -41,7 +43,7 @@ export default function useUsers() {
 
   useEffect(() => {
     fetchUsers();
-  }, [page, search]);
+  }, [page, debouncedSearch]);
 
   const handleCreditChange = async (id) => {
     const value = parseInt(creditInputs[id]);
