@@ -1,0 +1,46 @@
+import PromptRow from "./PromptRow";
+
+export default function PromptsTable({
+  prompts,
+  onActivate,
+  onDelete,
+  onUpdate,
+}) {
+  const grouped = prompts.reduce((acc, prompt) => {
+    if (!acc[prompt.code]) acc[prompt.code] = [];
+    acc[prompt.code].push(prompt);
+    return acc;
+  }, {});
+
+  return (
+    <div className="space-y-8">
+      {Object.keys(grouped).map((code) => (
+        <div key={code} className="bg-white shadow-md rounded-2xl p-6">
+          <h3 className="text-lg font-bold mb-4 border-b pb-2">{code}</h3>
+
+          <table className="w-full text-sm">
+            <thead className="bg-gray-100">
+              <tr>
+                <th className="p-2 text-left">Version</th>
+                <th className="p-2 text-left">Exam</th>
+                <th className="p-2 text-center">Status</th>
+                <th className="p-2 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {grouped[code].map((prompt) => (
+                <PromptRow
+                  key={prompt._id}
+                  prompt={prompt}
+                  onActivate={onActivate}
+                  onDelete={onDelete}
+                  onUpdate={onUpdate}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  );
+}
