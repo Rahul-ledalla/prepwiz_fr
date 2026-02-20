@@ -1,9 +1,11 @@
 import AdminLayout from "../layouts/AdminLayout";
 import UserLayout from "../layouts/UserLayout";
 
+import LandingPage from "../pages/LandingPage";
 import Login from "../pages/Login";
+import SignupPage from "../pages/SignupPage";
 
-import AdminDashboard from "../pages/admin/Dashboard";
+import AdminDashboard from "../pages/admin/dashboard/Dashboard";
 import UsersPage from "../pages/admin/users/UsersPage";
 import ExamsPage from "../pages/admin/exams/ExamsPage";
 import PapersPage from "../pages/admin/exams/PapersPage";
@@ -15,8 +17,20 @@ import SystemConfigPage from "../pages/admin/system/SystemConfigPage";
 
 export const routes = [
   {
+    path: "/",
+    element: <LandingPage />,
+    public: true,
+  },
+
+  {
     path: "/login",
     element: <Login />,
+    public: true,
+  },
+
+  {
+    path: "/signup",
+    element: <SignupPage />,
     public: true,
   },
 
@@ -26,6 +40,7 @@ export const routes = [
     roles: ["admin"],
     children: [
       { path: "", element: <AdminDashboard /> },
+      { path: "dashboard", element: <AdminDashboard /> },
       { path: "users", element: <UsersPage /> },
       { path: "exams", element: <ExamsPage /> },
       { path: "exams/:examId/papers", element: <PapersPage /> },
@@ -41,7 +56,7 @@ export const routes = [
   {
     path: "/dashboard",
     element: <UserLayout />,
-    roles: ["admin", "user"],
+    roles: ["user"],
     children: [{ path: "", element: <UserDashboard /> }],
   },
 ];

@@ -5,9 +5,9 @@ export default function UserLayout() {
   const { user, logout } = useAuth();
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex h-screen bg-gray-100 overflow-hidden">
       {/* Sidebar */}
-      <aside className="w-64 bg-white shadow p-6">
+      <aside className="w-64 bg-white shadow p-6 h-screen sticky top-0 overflow-y-auto">
         <h1 className="text-xl font-bold mb-8">Exam Prep</h1>
 
         <nav className="space-y-4">
@@ -27,8 +27,8 @@ export default function UserLayout() {
       </aside>
 
       {/* Main */}
-      <div className="flex-1 flex flex-col">
-        <header className="bg-white shadow px-6 py-4 flex justify-between items-center">
+      <div className="flex-1 flex flex-col h-screen overflow-hidden">
+        <header className="bg-white shadow px-6 py-4 flex justify-between items-center sticky top-0 z-20">
           <span className="font-medium">Welcome, {user?.name}</span>
 
           <button
@@ -39,7 +39,7 @@ export default function UserLayout() {
           </button>
         </header>
 
-        <main className="p-6">
+        <main className="p-6 overflow-y-auto flex-1">
           <Outlet />
         </main>
       </div>

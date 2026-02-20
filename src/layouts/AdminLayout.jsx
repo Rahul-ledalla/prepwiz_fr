@@ -12,9 +12,9 @@ export default function AdminLayout() {
     }`;
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex h-screen bg-gray-100 overflow-hidden">
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-900 text-white p-6">
+      <aside className="w-64 bg-gray-900 text-white p-6 h-screen sticky top-0 overflow-y-auto">
         <h1 className="text-xl font-bold mb-8">Exam Admin</h1>
 
         <nav className="space-y-3">
@@ -45,9 +45,9 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main Area */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col h-screen overflow-hidden">
         {/* Header */}
-        <header className="bg-white shadow px-6 py-4 flex justify-between items-center">
+        <header className="bg-white shadow px-6 py-4 flex justify-between items-center sticky top-0 z-20">
           <span className="font-medium">Welcome, {user?.name}</span>
 
           <button
@@ -59,7 +59,7 @@ export default function AdminLayout() {
         </header>
 
         {/* Page Content */}
-        <main className="p-6">
+        <main className="p-6 overflow-y-auto flex-1">
           <Outlet />
         </main>
       </div>

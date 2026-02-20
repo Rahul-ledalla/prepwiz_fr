@@ -33,53 +33,55 @@ export default function SectionsTable({ paperId }) {
       </div>
 
       {/* Table */}
-      <table className="w-full text-sm">
-        <thead className="bg-gray-100 text-gray-600">
-          <tr>
-            <th className="p-2 text-left">Name</th>
-            <th className="p-2 text-left">Code</th>
-            <th className="p-2 text-center">Actions</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {sections.length === 0 && (
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm min-w-[680px]">
+          <thead className="bg-gray-100 text-gray-600">
             <tr>
-              <td colSpan="3" className="text-center p-4 text-gray-400">
-                No sections added
-              </td>
+              <th className="p-2 text-left">Name</th>
+              <th className="p-2 text-left">Code</th>
+              <th className="p-2 text-center">Actions</th>
             </tr>
-          )}
+          </thead>
 
-          {sections.map((section) => (
-            <tr key={section._id} className="border-t hover:bg-gray-100">
-              <td className="p-2">{section.name}</td>
-              <td className="p-2">{section.code}</td>
+          <tbody>
+            {sections.length === 0 && (
+              <tr>
+                <td colSpan="3" className="text-center p-4 text-gray-400">
+                  No sections added
+                </td>
+              </tr>
+            )}
 
-              <td className="p-2 text-center space-x-3">
-                <button
-                  onClick={() => setEditSectionData(section)}
-                  className="text-blue-600 hover:text-blue-800"
-                >
-                  ✏
-                </button>
+            {sections.map((section) => (
+              <tr key={section._id} className="border-t hover:bg-gray-100">
+                <td className="p-2">{section.name}</td>
+                <td className="p-2">{section.code}</td>
 
-                <button
-                  onClick={() =>
-                    setConfirmDialog({
-                      open: true,
-                      sectionId: section._id,
-                    })
-                  }
-                  className="text-red-600 hover:text-red-800"
-                >
-                  🗑
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                <td className="p-2 text-center space-x-3">
+                  <button
+                    onClick={() => setEditSectionData(section)}
+                    className="text-blue-600 hover:text-blue-800"
+                  >
+                    ✏
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      setConfirmDialog({
+                        open: true,
+                        sectionId: section._id,
+                      })
+                    }
+                    className="text-red-600 hover:text-red-800"
+                  >
+                    🗑
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {/* Create Section Modal */}
       <CreateSectionModal

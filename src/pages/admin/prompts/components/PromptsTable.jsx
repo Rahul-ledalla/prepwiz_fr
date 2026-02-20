@@ -23,27 +23,29 @@ export default function PromptsTable({
             {code}
           </h3>
 
-          <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-gray-600">
-              <tr>
-                <th className="p-2 text-left font-semibold">Version</th>
-                <th className="p-2 text-left font-semibold">Exam</th>
-                <th className="p-2 text-center font-semibold">Status</th>
-                <th className="p-2 text-center font-semibold">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {grouped[code].map((prompt) => (
-                <PromptRow
-                  key={prompt._id}
-                  prompt={prompt}
-                  onActivate={onActivate}
-                  onDelete={onDelete}
-                  onUpdate={onUpdate}
-                />
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm min-w-[760px]">
+              <thead className="bg-gray-50 text-gray-600">
+                <tr>
+                  <th className="p-2 text-left font-semibold">Version</th>
+                  <th className="p-2 text-left font-semibold">Exam</th>
+                  <th className="p-2 text-center font-semibold">Status</th>
+                  <th className="p-2 text-center font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {grouped[code].map((prompt) => (
+                  <PromptRow
+                    key={prompt._id}
+                    prompt={prompt}
+                    onActivate={onActivate}
+                    onDelete={onDelete}
+                    onUpdate={onUpdate}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       ))}
     </div>
