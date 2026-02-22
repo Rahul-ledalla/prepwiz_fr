@@ -1,8 +1,14 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, Link, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 
 export default function UserLayout() {
   const { user, logout } = useAuth();
+  const location = useLocation();
+
+  const isActive = (path) =>
+    location.pathname.startsWith(path)
+      ? "text-blue-600 font-semibold"
+      : "text-gray-700";
 
   return (
     <div className="flex h-screen bg-gray-100 overflow-hidden">
@@ -11,18 +17,45 @@ export default function UserLayout() {
         <h1 className="text-xl font-bold mb-8">Exam Prep</h1>
 
         <nav className="space-y-4">
-          <a href="/dashboard" className="block hover:text-blue-600">
+          {/* Dashboard */}
+          <Link
+            to="/dashboard"
+            className={`block hover:text-blue-600 ${isActive("/dashboard")}`}
+          >
             Dashboard
-          </a>
-          <a href="/pib" className="block hover:text-blue-600">
-            PIB
-          </a>
-          <a href="/questions" className="block hover:text-blue-600">
-            Answer Writing
-          </a>
-          <a href="/profile" className="block hover:text-blue-600">
-            Profile
-          </a>
+          </Link>
+
+          {/* Mock Section */}
+          <div className="mt-6 text-xs uppercase text-gray-400 tracking-wide">
+            Mock Exams
+          </div>
+
+          <Link
+            to="/dashboard/mock/list"
+            className={`block hover:text-blue-600 ${isActive(
+              "/dashboard/mock/list",
+            )}`}
+          >
+            Mock List
+          </Link>
+
+          <Link
+            to="/dashboard/mock/create"
+            className={`block hover:text-blue-600 ${isActive(
+              "/dashboard/mock/create",
+            )}`}
+          >
+            Create Mock
+          </Link>
+
+          <Link
+            to="/dashboard/mock/history"
+            className={`block hover:text-blue-600 ${isActive(
+              "/dashboard/mock/history",
+            )}`}
+          >
+            History
+          </Link>
         </nav>
       </aside>
 

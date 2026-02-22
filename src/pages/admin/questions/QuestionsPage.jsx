@@ -8,12 +8,16 @@ import { getPapers } from "../../../api/papers.api";
 import AdminSectionHeader from "../../../components/common/admin/AdminSectionHeader";
 import AdminFiltersCard from "../../../components/common/admin/AdminFiltersCard";
 import AdminSearchInput from "../../../components/common/admin/AdminSearchInput";
+import MockCreationBar from "./components/MockCreationBar";
 
 export default function QuestionsPage() {
   const {
     questions,
     loading,
     filters,
+    selectedQuestions,
+    clearSelection,
+    toggleSelection,
     setFilters,
     totalPages,
     createNew,
@@ -147,6 +151,8 @@ export default function QuestionsPage() {
           onUpdate={updateExisting}
           onDelete={remove}
           onToggleStatus={toggleStatus}
+          selectedQuestions={selectedQuestions}
+          toggleSelection={toggleSelection}
         />
       )}
 
@@ -154,6 +160,11 @@ export default function QuestionsPage() {
         open={showModal}
         onClose={() => setShowModal(false)}
         onCreate={createNew}
+      />
+
+      <MockCreationBar
+        selectedQuestions={selectedQuestions}
+        clearSelection={clearSelection}
       />
     </div>
   );

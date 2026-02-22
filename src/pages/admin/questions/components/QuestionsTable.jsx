@@ -12,6 +12,8 @@ export default function QuestionsTable({
   onUpdate,
   onDelete,
   onToggleStatus,
+  selectedQuestions,
+  toggleSelection,
 }) {
   const [editQuestion, setEditQuestion] = useState(null);
   const [deleteQuestion, setDeleteQuestion] = useState(null);
@@ -23,6 +25,18 @@ export default function QuestionsTable({
           <table className="w-full text-sm min-w-[900px]">
             <thead className="bg-gray-50 text-gray-600 border-b border-gray-200">
               <tr>
+                <th className="p-3 text-center">
+                  <input
+                    type="checkbox"
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        questions.forEach(toggleSelection);
+                      } else {
+                        questions.forEach(toggleSelection);
+                      }
+                    }}
+                  />
+                </th>
                 <th className="p-3 text-left font-semibold">Question</th>
                 <th className="p-3 text-center font-semibold">Marks</th>
                 <th className="p-3 text-center font-semibold">Credits</th>
@@ -34,7 +48,7 @@ export default function QuestionsTable({
             <tbody>
               {questions.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="p-8 text-center text-gray-500">
+                  <td colSpan={6} className="p-8 text-center text-gray-500">
                     No questions found for current filters.
                   </td>
                 </tr>
@@ -46,6 +60,8 @@ export default function QuestionsTable({
                     onEdit={setEditQuestion}
                     onRequestDelete={setDeleteQuestion}
                     onToggleStatus={onToggleStatus}
+                    selected={selectedQuestions.some((s) => s._id === q._id)}
+                    onSelect={() => toggleSelection(q)}
                   />
                 ))
               )}

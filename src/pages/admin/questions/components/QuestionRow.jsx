@@ -3,9 +3,14 @@ export default function QuestionRow({
   onEdit,
   onRequestDelete,
   onToggleStatus,
+  selected,
+  onSelect,
 }) {
   return (
     <tr className="border-t border-gray-100 hover:bg-gray-50/70 transition">
+      <td className="p-3 text-center">
+        <input type="checkbox" checked={selected} onChange={onSelect} />
+      </td>
       <td className="p-3 max-w-md">
         <div className="font-medium line-clamp-2">{question.questionText}</div>
         <div className="text-xs text-gray-500 mt-1">

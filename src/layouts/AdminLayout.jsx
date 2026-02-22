@@ -34,6 +34,10 @@ export default function AdminLayout() {
             Questions
           </NavLink>
 
+          <NavLink to="/admin/mocks" className={linkClass}>
+            Mocks
+          </NavLink>
+
           <NavLink to="/admin/prompts" className={linkClass}>
             Prompts
           </NavLink>

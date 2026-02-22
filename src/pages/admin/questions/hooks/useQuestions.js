@@ -10,6 +10,10 @@ import { useDebouncedValue } from "../../../../hooks/useRateLimitedValue";
 export default function useQuestions() {
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [selectedQuestions, setSelectedQuestions] = useState(() => {
+    const stored = localStorage.getItem("admin_mock_selection");
+    return stored ? JSON.parse(stored) : [];
+  });
 
   const [filters, setFilters] = useState({
     exam: "",
@@ -26,7 +30,11 @@ export default function useQuestions() {
   const fetchQuestions = async () => {
     setLoading(true);
     try {
-      const searchValue = (debouncedSearch ?? filters.questionText ?? "").trim();
+      const searchValue = (
+        debouncedSearch ??
+        filters.questionText ??
+        ""
+      ).trim();
       const queryParams = {
         ...filters,
         search: searchValue,
@@ -70,8 +78,35 @@ export default function useQuestions() {
     fetchQuestions();
   };
 
+  useEffect(() => {
+    localStorage.setItem(
+      "admin_mock_selection",
+      JSON.stringify(selectedQuestions),
+    );
+  }, [selectedQuestions]);
+
+  const toggleSelection = (question) => {
+    setSelectedQuestions((prev) => {
+      const exists = prev.find((q) => q._id === question._id);
+
+      if (exists) {
+        return prev.filter((q) => q._id !== question._id);
+      }
+
+      return [...prev, question];
+    });
+  };
+
+  const clearSelection = () => {
+    setSelectedQuestions([]);
+    localStorage.removeItem("admin_mock_selection");
+  };
+
   return {
     questions,
+    selectedQuestions,
+    setSelectedQuestions,
+    toggleSelection,
     loading,
     filters,
     setFilters,
@@ -80,5 +115,6 @@ export default function useQuestions() {
     updateExisting,
     remove,
     toggleStatus,
+    clearSelection,
   };
 }
