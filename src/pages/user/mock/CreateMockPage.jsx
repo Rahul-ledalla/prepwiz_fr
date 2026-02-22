@@ -1,23 +1,37 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../../api/axios";
-import { startSession } from "../../../api/sessions.api";
 import useMockBuilder from "./hooks/useMockBuilder";
 import QuestionSelectorTable from "./components/QuestionSelectorTable";
 import MockBuilderSummary from "./components/MockBuilderSummary";
+import ConfirmStartMockModal from "./components/ConfirmStartMockModal";
+import CreateMockConfigModal from "./components/CreateMockConfigModal";
 
 export default function CreateMockPage() {
   const navigate = useNavigate();
 
   const [exams, setExams] = useState([]);
-  const [papers, setPapers] = useState([]);
   const [questions, setQuestions] = useState([]);
 
   const [examId, setExamId] = useState("");
-  const [paperId, setPaperId] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showConfigModal, setShowConfigModal] = useState(false);
+  const [mockConfig, setMockConfig] = useState({
+    title: "Custom Mock",
+    description: "",
+    durationMinutes: 60,
+  });
+
+  const [createdMock, setCreatedMock] = useState(null);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const { selectedQuestions, toggleQuestion, totalMarks } = useMockBuilder();
+
+  const getEntityId = (value) => {
+    if (!value) return null;
+    if (typeof value === "string") return value;
+    return value._id || null;
+  };
 
   // Fetch user accessible exams
   useEffect(() => {
@@ -27,60 +41,117 @@ export default function CreateMockPage() {
       .catch(() => setExams([]));
   }, []);
 
-  // Fetch papers
+  // Fetch papers (disabled for now)
+  // useEffect(() => {
+  //   if (!examId) return;
+  //
+  //   api
+  //     .get(`/papers?examId=${examId}`)
+  //     .then((res) => setPapers(res.data.papers || []))
+  //     .catch(() => setPapers([]));
+  // }, [examId]);
+
+  // Fetch questions directly by exam
   useEffect(() => {
-    if (!examId) return;
-
-    api
-      .get(`/papers?examId=${examId}`)
-      .then((res) => setPapers(res.data.papers || []))
-      .catch(() => setPapers([]));
-  }, [examId]);
-
-  // Fetch questions
-  useEffect(() => {
-    if (!paperId) return;
-
-    api
-      .get(`/questions?paper=${paperId}`)
-      .then((res) => setQuestions(res.data.questions || []))
-      .catch(() => setQuestions([]));
-  }, [paperId]);
-
-  const handleCreateMock = async () => {
-    if (!examId || !paperId || selectedQuestions.length === 0) {
-      alert("Select exam, paper and at least one question");
+    if (!examId) {
+      setQuestions([]);
       return;
     }
 
-    setLoading(true);
+    api
+      .get(`/questions?exam=${examId}&limit=200`)
+      .then((res) => setQuestions(res.data.questions || []))
+      .catch(() => setQuestions([]));
+  }, [examId]);
+
+  const handleCreateMock = async () => {
+    if (!selectedQuestions.length) {
+      alert("Select at least one question");
+      return;
+    }
+
+    const examIds = [
+      ...new Set(selectedQuestions.map((q) => getEntityId(q.exam)).filter(Boolean)),
+    ];
+
+    if (examIds.length !== 1) {
+      alert("All selected questions must belong to same exam.");
+      return;
+    }
+
+    const questionIds = selectedQuestions
+      .map((q) => getEntityId(q))
+      .filter(Boolean);
+
+    if (!questionIds.length) {
+      alert("Please select valid questions.");
+      return;
+    }
+
+    const selectedExam = exams.find((item) => item?.exam?._id === examIds[0]);
+    const defaultDuration = Number(selectedExam?.exam?.defaultMockDurationMinutes);
+    const examName = selectedExam?.exam?.name || "Custom";
+
+    setMockConfig({
+      title: `${examName} Mock`,
+      description: "",
+      durationMinutes:
+        Number.isFinite(defaultDuration) && defaultDuration > 0
+          ? defaultDuration
+          : 60,
+    });
+    setShowConfigModal(true);
+  };
+
+  const handleConfirmCreateMock = async (config) => {
+    const examIds = [
+      ...new Set(selectedQuestions.map((q) => getEntityId(q.exam)).filter(Boolean)),
+    ];
+
+    if (examIds.length !== 1) {
+      alert("All selected questions must belong to same exam.");
+      return;
+    }
+
+    const questionIds = selectedQuestions
+      .map((q) => getEntityId(q))
+      .filter(Boolean);
+
+    if (!questionIds.length) {
+      alert("Please select valid questions.");
+      return;
+    }
 
     try {
-      // 1️⃣ Create mock first
-      const mockRes = await api.post("/mocks", {
-        exam: examId,
-        paper: paperId,
-        questions: selectedQuestions.map((q) => ({
-          question: q._id,
-          marks: q.marks,
-        })),
-        isCustom: true,
+      setLoading(true);
+      const res = await api.post("/mocks", {
+        exam: examIds[0],
+        questions: questionIds,
+        title: config.title,
+        description: config.description,
+        durationMinutes: config.durationMinutes,
       });
 
-      const mockId = mockRes.data.mock._id;
-
-      // 2️⃣ Start session
-      const sessionRes = await startSession(mockId);
-
-      const sessionId = sessionRes.data.session._id;
-
-      // 3️⃣ Redirect to attempt page
-      navigate(`/dashboard/mock/attempt/${sessionId}`);
-    } catch {
-      alert("Failed to create mock");
+      setCreatedMock(res.data.mock);
+      setShowConfigModal(false);
+      setShowConfirm(true);
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to create mock");
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleStartNow = async () => {
+    const res = await api.post("/sessions/start", {
+      mockId: createdMock._id,
+    });
+
+    navigate(`/dashboard/mock/attempt/${res.data.session._id}`);
+  };
+
+  const handleLater = () => {
+    navigate("/dashboard/mock/list");
   };
 
   return (
@@ -90,7 +161,9 @@ export default function CreateMockPage() {
       {/* Select Exam */}
       <select
         value={examId}
-        onChange={(e) => setExamId(e.target.value)}
+        onChange={(e) => {
+          setExamId(e.target.value);
+        }}
         className="border p-2 rounded"
       >
         <option value="">Select Exam</option>
@@ -102,22 +175,6 @@ export default function CreateMockPage() {
             </option>
           ))}
       </select>
-
-      {/* Select Paper */}
-      {papers.length > 0 && (
-        <select
-          value={paperId}
-          onChange={(e) => setPaperId(e.target.value)}
-          className="border p-2 rounded"
-        >
-          <option value="">Select Paper</option>
-          {papers.map((p) => (
-            <option key={p._id} value={p._id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-      )}
 
       {/* Questions */}
       {questions.length > 0 && (
@@ -133,6 +190,20 @@ export default function CreateMockPage() {
         count={selectedQuestions.length}
         onCreate={handleCreateMock}
         loading={loading}
+      />
+      <CreateMockConfigModal
+        open={showConfigModal}
+        onClose={() => setShowConfigModal(false)}
+        onConfirm={handleConfirmCreateMock}
+        defaultTitle={mockConfig.title}
+        defaultDescription={mockConfig.description}
+        defaultDuration={mockConfig.durationMinutes}
+        loading={loading}
+      />
+      <ConfirmStartMockModal
+        open={showConfirm}
+        onStart={handleStartNow}
+        onLater={handleLater}
       />
     </div>
   );

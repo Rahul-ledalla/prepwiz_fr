@@ -14,22 +14,41 @@ export default function CreateMockModal({
 
   if (!open) return null;
 
+  const getEntityId = (value) => {
+    if (!value) return null;
+    if (typeof value === "string") return value;
+    return value._id || null;
+  };
+
   const handleCreate = async () => {
     try {
-      const examIds = [...new Set(selectedQuestions.map((q) => q.exam?._id))];
+      const examIds = [
+        ...new Set(selectedQuestions.map((q) => getEntityId(q.exam)).filter(Boolean)),
+      ];
+      const questionIds = selectedQuestions
+        .map((q) => getEntityId(q))
+        .filter(Boolean);
+      const parsedDuration = Number(duration);
+      const normalizedTitle = title.trim();
+      const normalizedDescription = description.trim();
 
       if (examIds.length !== 1) {
         alert("All selected questions must belong to same exam.");
         return;
       }
 
-      if (!title.trim()) {
+      if (!normalizedTitle) {
         alert("Title is required.");
         return;
       }
 
-      if (!duration || duration < 1) {
+      if (!Number.isFinite(parsedDuration) || parsedDuration < 1) {
         alert("Duration must be at least 1 minute.");
+        return;
+      }
+
+      if (!questionIds.length) {
+        alert("Please select at least one valid question.");
         return;
       }
 
@@ -37,10 +56,10 @@ export default function CreateMockModal({
 
       await api.post("/mocks", {
         exam: examIds[0],
-        title,
-        description,
-        durationMinutes: duration,
-        questions: selectedQuestions.map((q) => q._id),
+        title: normalizedTitle,
+        description: normalizedDescription,
+        durationMinutes: parsedDuration,
+        questions: questionIds,
       });
 
       clearSelection();

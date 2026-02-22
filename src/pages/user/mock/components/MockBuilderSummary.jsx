@@ -1,4 +1,9 @@
-export default function MockBuilderSummary({ totalMarks, count, onCreate }) {
+export default function MockBuilderSummary({
+  totalMarks,
+  count,
+  onCreate,
+  loading = false,
+}) {
   return (
     <div className="bg-white p-4 rounded shadow flex justify-between items-center">
       <div>
@@ -12,10 +17,10 @@ export default function MockBuilderSummary({ totalMarks, count, onCreate }) {
 
       <button
         onClick={onCreate}
-        disabled={count === 0}
+        disabled={count === 0 || loading}
         className="bg-blue-600 text-white px-4 py-2 rounded disabled:bg-gray-400"
       >
-        Create Mock
+        {loading ? "Creating..." : "Create Mock"}
       </button>
     </div>
   );
